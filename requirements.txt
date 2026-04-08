@@ -1,0 +1,22 @@
+# Databricks connectivity
+databricks-sdk>=0.20.0
+databricks-connect>=14.0.0          # Must match your cluster's DBR version
+databricks-feature-engineering>=0.6.0
+
+# PySpark (provided by databricks-connect, but listed for IDE support)
+pyspark>=3.5.0
+
+# Data
+pandas>=2.0.0
+pyarrow>=14.0.0
+
+# Config & utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Logging
+rich>=13.0.0
+
+# HTTP (used by job submitter)
+requests>=2.31.0

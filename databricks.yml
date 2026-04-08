@@ -1,0 +1,52 @@
+# databricks.yml
+# ---------------
+# Databricks Asset Bundle (DAB) configuration.
+# Lets you deploy jobs/pipelines to any workspace with: databricks bundle deploy
+#
+# Install CLI: pip install databricks-cli
+# Deploy:      databricks bundle deploy --target dev
+
+bundle:
+  name: feature_engineering
+
+variables:
+  catalog:
+    default: main
+  schema:
+    default: feature_engineering
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${var.DATABRICKS_HOST}
+
+  prod:
+    mode: production
+    workspace:
+      host: ${var.DATABRICKS_HOST}
+
+resources:
+  jobs:
+    batch_feature_pipeline:
+      name: "Batch Feature Engineering Pipeline"
+      description: "Daily batch feature refresh"
+
+      schedule:
+        quartz_cron_expression: "0 0 3 * * ?"   # 3 AM daily
+        timezone_id: "UTC"
+
+      tasks:
+        - task_key: compute_features
+          python_wheel_task:
+            package_name: databricks_feature_eng
+            entry_point: main
+            parameters:
+              - "--pipeline"
+              - "batch"
+          existing_cluster_id: ${var.DATABRICKS_CLUSTER_ID}
+
+      email_notifications:
+        on_failure:
+          - your-email@company.com
